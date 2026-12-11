@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
     <groupId>no.fdk</groupId>
@@ -14,18 +14,12 @@
     <name>fdk-harvest-admin-service</name>
     <description>FDK Harvest Admin Service - Spring Boot replacement for fdk-harvest-admin (Go)</description>
     <properties>
-        <java.version>21</java.version>
-        <kotlin.version>2.4.20</kotlin.version>
+        <java.version>25</java.version>
+        <kotlin.version>2.4.21</kotlin.version>
         <testcontainers.version>2.0.5</testcontainers.version>
         <avro.version>1.12.1</avro.version>
         <confluent.version>8.3.0</confluent.version>
         <resilience4j.version>2.4.0</resilience4j.version>
-
-        <!-- Overrides Spring Boot 4.1.1 (11.0.24): CVE-2026-65182, CVE-2026-65905, CVE-2026-68525 -->
-        <tomcat.version>11.0.25</tomcat.version>
-        <!-- Overrides Spring Boot 4.1.1 (2.21.5 / 3.1.5): CVE-2026-68497 -->
-        <jackson-2-bom.version>2.21.6</jackson-2-bom.version>
-        <jackson-bom.version>3.1.6</jackson-bom.version>
     </properties>
 
     <dependencyManagement>
@@ -224,7 +218,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.6</version>
+                <version>3.6.1</version>
                 <configuration>
                     <includes>
                         <include>**/*Test.java</include>
@@ -240,7 +234,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-failsafe-plugin</artifactId>
-                <version>3.5.6</version>
+                <version>3.6.1</version>
                 <executions>
                     <execution>
                         <id>integration-test</id>
@@ -269,7 +263,7 @@
                 <artifactId>kotlin-maven-plugin</artifactId>
                 <configuration>
                     <args>
-                        <arg>-Xjvm-target=21</arg>
+                        <arg>-Xjvm-target=25</arg>
                         <arg>-Werror</arg>
                     </args>
                     <compilerPlugins>
