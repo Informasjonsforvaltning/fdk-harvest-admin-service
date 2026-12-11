@@ -10,7 +10,7 @@ Spring Boot 3 (Kotlin) service that manages data sources and harvest runs for th
 
 ## Stack
 
-Kotlin 2.2, Java 21, Spring Boot 3.5, PostgreSQL (JPA + Flyway), Kafka (Avro). Auth: OAuth2 (Keycloak) + API key for `/internal/*`.
+Kotlin 2.4, Java 25, Spring Boot 4.2, PostgreSQL (JPA + Flyway), Kafka (Avro). Auth: OAuth2 (Keycloak) + API key for `/internal/*`.
 
 ## Layout
 
