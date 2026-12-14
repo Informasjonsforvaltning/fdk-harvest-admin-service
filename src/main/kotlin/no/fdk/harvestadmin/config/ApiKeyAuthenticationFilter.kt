@@ -8,6 +8,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.context.SecurityContextHolder
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource
 import org.springframework.web.filter.OncePerRequestFilter
+import java.security.MessageDigest
 
 class ApiKeyAuthenticationFilter(private val apiKey: String) : OncePerRequestFilter() {
     override fun doFilterInternal(request: HttpServletRequest, response: HttpServletResponse, filterChain: FilterChain) {
@@ -23,7 +24,7 @@ class ApiKeyAuthenticationFilter(private val apiKey: String) : OncePerRequestFil
         ) {
             val requestApiKey = request.getHeader("X-API-KEY")
 
-            if (requestApiKey != null && requestApiKey == apiKey) {
+            if (requestApiKey != null && MessageDigest.isEqual(requestApiKey.toByteArray(), apiKey.toByteArray())) {
                 val authorities = listOf(SimpleGrantedAuthority("ROLE_API_USER"))
                 val authentication =
                     UsernamePasswordAuthenticationToken(
