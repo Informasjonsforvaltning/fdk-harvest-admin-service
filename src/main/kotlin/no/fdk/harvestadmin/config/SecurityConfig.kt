@@ -9,7 +9,12 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.core.authority.SimpleGrantedAuthority
+import org.springframework.security.oauth2.core.OAuth2TokenValidator
+import org.springframework.security.oauth2.jwt.Jwt
+import org.springframework.security.oauth2.jwt.JwtAudienceValidator
 import org.springframework.security.oauth2.jwt.JwtDecoder
+import org.springframework.security.oauth2.jwt.JwtIssuerValidator
+import org.springframework.security.oauth2.jwt.JwtValidators
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder
 import org.springframework.security.web.SecurityFilterChain
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
@@ -45,15 +50,6 @@ class SecurityConfig(
                     jwt
                         .decoder(jwtDecoder())
                         .jwtAuthenticationConverter { jwt ->
-                            val audience =
-                                when (val aud = jwt.claims["aud"]) {
-                                    is String -> listOf(aud)
-                                    is List<*> -> aud.mapNotNull { it?.toString() }
-                                    else -> emptyList()
-                                }
-                            if (!audience.contains(tokenAudience)) {
-                                throw IllegalArgumentException("Invalid audience")
-                            }
                             val authoritiesStr = jwt.claims["authorities"] as? String ?: ""
                             val authorities =
                                 authoritiesStr
@@ -87,7 +83,9 @@ class SecurityConfig(
     @Bean
     fun jwtDecoder(): JwtDecoder {
         val jwkSetUri = "$keycloakHost/realms/fdk/protocol/openid-connect/certs"
-        return NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build()
+        return NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build().apply {
+            setJwtValidator(jwtValidator("$keycloakHost/realms/fdk", tokenAudience))
+        }
     }
 
     @Bean
@@ -104,3 +102,6 @@ class SecurityConfig(
         return source
     }
 }
+
+fun jwtValidator(issuer: String, audience: String): OAuth2TokenValidator<Jwt> =
+    JwtValidators.createDefaultWithValidators(JwtIssuerValidator(issuer), JwtAudienceValidator(audience))
